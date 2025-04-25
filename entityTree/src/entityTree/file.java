@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.io.File;
 import java.util.Scanner;
 
-public class mainClass {
+public class file {
 
 	public static void main(String[] args) {
 		String path="C:\\Users\\user\\Desktop\\entities_hierarchy.txt";
