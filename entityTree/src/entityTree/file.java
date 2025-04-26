@@ -4,40 +4,50 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.File;
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Scanner;
 
 public class file {
 
 	public static void main(String[] args) {
-		String path="C:\\Users\\user\\Desktop\\entities_hierarchy.txt";
-		String pathOut="C:\\Users\\user\\Desktop\\toto.txt";
+		genTree<String> NewTree = new genTree<String>();
 		
-		readFile(path);
+		String path="C:\\Users\\user\\Desktop\\entities_hierarchy.txt";
+//		String pathOut="C:\\Users\\user\\Desktop\\toto.txt";
+		
+		readFile(path, NewTree);
 		//writeFile(pathOut);
+		NewTree.preOrderTrPrint(NewTree.getRoot(), "-");
 	}
 	
 	public static void readFile(String path, genTree tree) {
 		  BufferedReader reader;
-		  String data;
-		  String regex1 = "[:]";
-		  String regex1 = "[,]";
+		  String parentData;
+		  String regex1 = "[:]\s*";
+		  String regex2 = "[,]\s*";
 
 		  try {
 		   reader = new BufferedReader(new FileReader(path));
 		   String line = reader.readLine();
 
 		   while (line != null) { // we keep looping until we reach the last line
-		    System.out.println(line);
+//		    System.out.println(line);
 		    String[] temp = line.split(regex1);
-		    data = temp[0];
+		    parentData = temp[0];
 		    
-		    List<String> list = temp[1].split(regex2).asList(strArr);
+		    List<String> list = Arrays.asList(temp[1].split(regex2));
 		    
 	        // Create a LinkedList and
 	        // pass List in LinkedList constructor
-	        children = new LinkedList<String>(list);
+		    LinkedList<String> children = new LinkedList<String>(list);
 		    
-		    System.out.println("--"); // separator line
+		    for (String child : children) {
+		    	tree.insertNode(parentData.toLowerCase(), child.toLowerCase());
+		    }
+		    
+//		    System.out.println("--"); // separator line
 		    line = reader.readLine(); 		    // read next line
 		   }
 
