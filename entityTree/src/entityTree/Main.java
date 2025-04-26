@@ -4,7 +4,19 @@ public class Main {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
-		// main
+		genTree<String> NewTree = new genTree<String>();
+		file File = new file();
+		
+		String path="C:\\Users\\user\\Desktop\\entities_hierarchy.txt";
+//		String pathOut="C:\\Users\\user\\Desktop\\toto.txt";
+		
+		file.readFile(path, NewTree);
+		//writeFile(pathOut);
+		NewTree.preOrderTrPrint(NewTree.getRoot(), "-");
+		
+		NewTree.printChildrensList("car");
+		NewTree.mostDiverseSubSpecie("car");
+		NewTree.lowestCommonAncestor("truck");
 	}
 
 }

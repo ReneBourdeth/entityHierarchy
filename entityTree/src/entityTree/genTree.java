@@ -61,6 +61,67 @@ public class genTree<T> {
         }
     }
     
+    public void printChildrensList(T data)
+    {
+    	Node<T> node = search(root_,data);
+    	if (node != null)
+    	{
+	       	 List<Node<T>> lstChildren= node.getChildren();
+	         int szList=lstChildren.size();
+	         
+	         System.out.println("List of Subtypes of: " +node.getData() +" NB = " +szList);
+	    	for (int i = 0; i < szList; i++)
+	    	{
+	    		System.out.print(lstChildren.get(i).getData()+", ");
+	    	}
+	    	System.out.println("");
+    	}
+    	else 
+    	{
+    		System.out.println("data is not in the tree");
+    	}
+    
+    }
+    
+    public void mostDiverseSubSpecie(T data)
+    {
+    	Node<T> node = search(root_,data);
+    	if (node != null)
+    	{
+	       	 List<Node<T>> subTypelst = node.getChildren();
+	         int szList=subTypelst.size();
+	         int diversity = 0;
+	         Node<T> mostDiverse = null;
+	         for (int i = 0; i < szList; i++)
+	         {
+	        	 List<Node<T>> subTypeChildrensLst = subTypelst.get(i).getChildren();
+	        	 if (diversity <= subTypeChildrensLst.size())
+	        	 {
+	        		 diversity = subTypeChildrensLst.size();
+	        		 mostDiverse = subTypelst.get(i);
+	        	 }
+	         }
+	         System.out.println("most diverse subSpecie of " +data+": " +mostDiverse.getData());
+    	}
+    	else 
+    	{
+    		System.out.println("data is not in the tree");
+    	}
+    }
+    
+    public void lowestCommonAncestor(T data)
+    {
+    	Node<T> node = search(root_,data);
+    	if (node != null)
+    	{
+    		System.out.println("lowest Common Ancestor of "+data+": "+node.getParent().getData());
+    	}
+    	else 
+    	{
+    		System.out.println("data is not in the tree");
+    	}
+    }
+    
     // Helper method for post-order traversal to delete all the positions in the tree
     public void postOrderDelete(Node<T> node) {
         if (node == null) return; // the tree is empty
@@ -154,5 +215,7 @@ public class genTree<T> {
         ctPositions_++;
         return true;
     }
+    
+    
     
 }

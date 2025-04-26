@@ -10,17 +10,6 @@ import java.util.List;
 import java.util.Scanner;
 
 public class file {
-
-	public static void main(String[] args) {
-		genTree<String> NewTree = new genTree<String>();
-		
-		String path="C:\\Users\\user\\Desktop\\entities_hierarchy.txt";
-//		String pathOut="C:\\Users\\user\\Desktop\\toto.txt";
-		
-		readFile(path, NewTree);
-		//writeFile(pathOut);
-		NewTree.preOrderTrPrint(NewTree.getRoot(), "-");
-	}
 	
 	public static void readFile(String path, genTree tree) {
 		  BufferedReader reader;
