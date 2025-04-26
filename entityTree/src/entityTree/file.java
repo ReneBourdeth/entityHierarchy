@@ -16,8 +16,11 @@ public class file {
 		//writeFile(pathOut);
 	}
 	
-	public static void readFile(String path) {
+	public static void readFile(String path, genTree tree) {
 		  BufferedReader reader;
+		  String data;
+		  String regex1 = "[:]";
+		  String regex1 = "[,]";
 
 		  try {
 		   reader = new BufferedReader(new FileReader(path));
@@ -25,6 +28,15 @@ public class file {
 
 		   while (line != null) { // we keep looping until we reach the last line
 		    System.out.println(line);
+		    String[] temp = line.split(regex1);
+		    data = temp[0];
+		    
+		    List<String> list = temp[1].split(regex2).asList(strArr);
+		    
+	        // Create a LinkedList and
+	        // pass List in LinkedList constructor
+	        children = new LinkedList<String>(list);
+		    
 		    System.out.println("--"); // separator line
 		    line = reader.readLine(); 		    // read next line
 		   }

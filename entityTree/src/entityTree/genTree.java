@@ -30,7 +30,7 @@ public class genTree<T> {
     // Returns true if the tree is empty
     public boolean isEmpty() { return ctPositions_ == 0; }
 
-    // Returns an iterable collection of all positions in the tree (pre-order traversal)
+    // Returns an iterable collection of all positions in the tree (pre-order traversal/)
     public Iterable<Node<T>> positions() {
         List<Node<T>> allPositions = new LinkedList<>();
         preOrderTraversalCollectPos(root_, allPositions);
@@ -128,8 +128,13 @@ public class genTree<T> {
         return null;
     }
        
-    public boolean inertNode(T parentData, T newData) {
+    public boolean insertNode(T parentData, T newData) {
     	
+    	if (this.root_ == null)
+    	{
+    		Node<T> root = new Node<T>(parentData, null);
+    		this.setRoot(root);
+    	}
         // Ensure newData is not already in the tree
     	// we start with the root of the whole tree
         if (search(root_, newData) != null) {
@@ -139,6 +144,7 @@ public class genTree<T> {
         // Search for the parent node
         Node<T> parentNode = search(root_, parentData);
         if (parentNode == null) {
+        	System.out.println("parent null" + parentData);
             return false; // parentData doesn't exist
         }
 
