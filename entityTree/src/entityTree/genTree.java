@@ -1,6 +1,7 @@
 package entityTree;
 
 import java.util.LinkedList;
+import java.util.Collections;
 import java.util.List;
 
 public class genTree<T> {
@@ -109,17 +110,48 @@ public class genTree<T> {
     	}
     }
     
-    public void lowestCommonAncestor(T data)
+    public T lowestCommonAncestor(T data1, T data2)
     {
-    	Node<T> node = search(root_,data);
-    	if (node != null)
+    	Node<T> node1 = search(root_, data1);
+    	Node<T> node2 = search(root_, data2);
+
+    	LinkedList<T> list1 = getAncestors(node1, null);
+    	LinkedList<T> list2 = getAncestors(node2, null);
+
+    	Collections.reverse(list1);
+    	Collections.reverse(list2);
+    	
+    	int i = 0;
+    	T lastCommonAncestor = this.root_.getData();
+    	while (i < list1.size() && i < list2.size() && list1.get(i) == list2.get(i))
     	{
-    		System.out.println("lowest Common Ancestor of "+data+": "+node.getParent().getData());
+    		lastCommonAncestor = list1.get(i);
+    		i++;
     	}
-    	else 
+    	return lastCommonAncestor;
+    	
+//    	if (node1 != null && node2 != null)
+//    	{
+//    		System.out.println("lowest Common Ancestor of "+data+": "+node.getParent().getData());
+//    	}
+//    	else 
+//    	{
+//    		System.out.println("data is not in the tree");
+//    	}
+    }
+    
+    public LinkedList<T> getAncestors(Node<T> node, LinkedList<T> ancestorList)
+    {
+    	if (ancestorList == null)
     	{
-    		System.out.println("data is not in the tree");
+    		ancestorList = new LinkedList<T>();
     	}
+    	if (node == this.root_)
+    	{
+    		return ancestorList;
+    	}
+    	ancestorList.add(node.getParent().getData());
+		return getAncestors(node.getParent(), ancestorList);
     }
     
     // Helper method for post-order traversal to delete all the positions in the tree
@@ -215,7 +247,4 @@ public class genTree<T> {
         ctPositions_++;
         return true;
     }
-    
-    
-    
 }

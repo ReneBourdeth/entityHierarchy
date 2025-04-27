@@ -7,7 +7,7 @@ public class Main {
 		genTree<String> NewTree = new genTree<String>();
 		file File = new file();
 		
-		String path="C:\\Users\\user\\Desktop\\entities_hierarchy.txt";
+		String path="C:\\Users\\user\\Downloads\\entities_hierarchy.txt";
 //		String pathOut="C:\\Users\\user\\Desktop\\toto.txt";
 		
 		file.readFile(path, NewTree);
@@ -16,7 +16,7 @@ public class Main {
 		
 		NewTree.printChildrensList("car");
 		NewTree.mostDiverseSubSpecie("car");
-		NewTree.lowestCommonAncestor("truck");
+		System.out.println(NewTree.lowestCommonAncestor("felidae", "canidae"));
 	}
 
 }
