@@ -247,4 +247,14 @@ public class genTree<T> {
         ctPositions_++;
         return true;
     }
+    
+    public int subtreeSize(Node<T> node) {
+        if (node == null) return 0;
+
+        int size = 1; // Count the current node itself
+        for (Node<T> child : node.getChildren()) {
+            size += subtreeSize(child);
+        }
+        return size;
+    }
 }
