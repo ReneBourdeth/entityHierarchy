@@ -21,13 +21,9 @@ public class Main {
 		
 		//Game part
 		GuessGame game = new GuessGame(NewTree);
-		Scanner scanner = new Scanner(System.in);
-		String mode = scanner.nextLine().toLowerCase();
-		boolean advancedMode = !mode.equals("yes");
+
 		
-		game.play(advancedMode);
-		
-		scanner.close();
+		game.PlaySecondScenario();
 		
 	}
 }

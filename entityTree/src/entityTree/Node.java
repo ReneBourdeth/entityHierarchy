@@ -82,9 +82,9 @@ public class Node<T> {
     
     void setParent(Node<T> p, Node<T> parent){p.parent_=parent;}
     
-    boolean isInternal(Node<T> p){  return p.ctChildren_!=0;  }
+    boolean isInternal(){  return this.ctChildren_!=0;  }
     
-    boolean isExternal(Node<T> p){  return p.ctChildren_==0;  }
+    boolean isExternal(){  return this.ctChildren_==0;  }
     
     int getNbChildren(Node<T>p){return ctChildren_;}
 }

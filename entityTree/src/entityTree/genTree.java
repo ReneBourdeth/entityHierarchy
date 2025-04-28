@@ -193,7 +193,7 @@ public class genTree<T> {
     }
 
     // Searches for a node containing the given data, returns the node or null
-    private Node<T> search(Node<T> node, T data) {
+    public Node<T> search(Node<T> node, T data) {
     	//empty tree
         if (node == null) {
             return null;

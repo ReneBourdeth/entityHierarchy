@@ -1,69 +1,138 @@
 package entityTree;
 
+import java.util.LinkedList;
+import java.util.Random;
 import java.util.List;
 import java.util.Scanner;
 
 public class GuessGame {
-	private genTree<String> tree;
-	private Scanner scanner;
-	private int maxQuestions = 7;
+	private genTree<String> tree_;
+	private Scanner scanner_ =  new Scanner(System.in);
+	private int maxQuestions_ = 7;
+	private Random random = new Random();
+
 	
-	public GuessGame(genTree<String> tree) {
-		this.tree = tree;
-		this.scanner = 	new Scanner(System.in);
+	public GuessGame(genTree<String> tree)
+	{
+		this.tree_ = tree;
 	}
 	
-	public void play(boolean advancedMode) {
-	      System.out.println("Think of an entity. I will try to guess it in " + maxQuestions + " questions!");
-
-	        Node<String> current = tree.getRoot();
-	        int questionsLeft = maxQuestions;
-
-	        while (questionsLeft > 0) {
-	            if (current.getChildren().isEmpty()) {
-	                System.out.println("Is it a " + current.getData() + "? (yes/no)");
-	                String answer = scanner.nextLine().toLowerCase();
-	                if (answer.equals("yes")) {
-	                    System.out.println("Guessed it");
-	                } else {
-	                    System.out.println("Couldn't guess it");
-	                }
-	                return;
-	            }
-
-	            Node<String> next = chooseNext(current, advancedMode);
-	            System.out.println("Is it a kind of " + next.getData() + "? (yes/no)");
-	            String answer = scanner.nextLine().trim().toLowerCase();
-
-	            if (answer.equals("yes")) {
-	                current = next;
-	            } else {
-	                current.getChildren().remove(next); // remove wrong path
-	            }
-	            questionsLeft--;
-	        }
-	        System.out.println("I couldn't guess your entity in 7 questions. You win!");
+	public void play() 
+	{
+		 Node<String> current = tree_.getRoot();
+	     System.out.println("Think of an entity: ");
+	     int index = 0;
+	     
+	     while (maxQuestions_ > 0)
+	     {
+	    	 LinkedList<Node<String>> currentChildren = current.getChildren();
+	    	 System.out.println("Is your entity a "+currentChildren.get(index).getData() );
+	    	 int answer = scanner_.nextInt();
+	    	 
+	    	 if (answer == 1)
+	    	 {	
+	    		 if (currentChildren.get(index).isExternal())
+	    		 {
+	    			 System.out.println("Your entity is " +currentChildren.get(index).getData());
+	    			 maxQuestions_= -1;
+	    		 }
+	    		 else
+	    		 {
+	    			 current = currentChildren.get(index);
+	    		 }
+	    		 index = 0;
+	    	 }
+	    	 else
+	    	 {
+	    		 System.out.println(currentChildren.size());
+	    		 System.out.println(index);
+	    		 if (currentChildren.size() == index + 2)
+	    		 {
+	    			 current = currentChildren.get(index + 1);
+	    			 index = 0;
+	    		 }
+	    		 else
+	    		 {
+	    			 index++;
+	    		 }
+	    	 }
+	    	 maxQuestions_--;
+	     }
+	     if (maxQuestions_==0)
+	     {
+	    	 System.out.println("loserrr");
+	     }
 	}
 	
-	private Node<String> chooseNext(Node<String> current, boolean advancedMode) {
-		List<Node<String>> children = current.getChildren();
+	public void playAdvanced()
+	{
+		Node<String> current = tree_.search(tree_.getRoot(), "mammal");
+		System.out.println("Think of an entity: ");
+		int index = 0;
+		Boolean parentChecked = false;
+	     
+		while (maxQuestions_ > 0)
+		{
+	    	 LinkedList<Node<String>> currentChildren = current.getChildren();
+	    	 System.out.println("Is your entity a "+currentChildren.get(index).getData() );
+	    	 int answer = scanner_.nextInt();
+	    	 
+	    	 if (answer == 1)
+	    	 {	
+	    		 if (currentChildren.get(index).isExternal())
+	    		 {
+	    			 System.out.println("Your entity is " +currentChildren.get(index).getData());
+	    			 maxQuestions_= -1;
+	    		 }
+	    		 else
+	    		 {
+	    			 current = currentChildren.get(index);
+	    		 }
+	    		 index = 0;
+	    		 parentChecked = true;
+	    	 }
+	    	 else
+	    	 {
+	    		 if (parentChecked)
+	    		 {
+	    			 System.out.println(currentChildren.size());
+		    		 System.out.println(index);
+		    		 if (currentChildren.size() == index + 2)
+		    		 {
+		    			 current = currentChildren.get(index + 1);
+		    			 index = 0;
+		    		 }
+		    		 else
+		    		 {
+		    			 index++;
+		    		 }
+	    		 }
+	    		 else
+	    		 {
+		    		 current = current.getParent();
+	    		 }
+	    	 }
+	    	 maxQuestions_--;
+	     }
+	     if (maxQuestions_==0)
+	     {
+	    	 System.out.println("loserrr");
+	     }
+	}
+	
+	public void PlaySecondScenario()
+	{
+		Node<String> current = tree_.search(tree_.getRoot(), "vertebrates");
+		 LinkedList<Node<String>> currentChildren = current.getChildren();
+		 int randIndex;
+		 while (current.isInternal())
+		 {
+			 randIndex = random.nextInt(currentChildren.size() - 0);
+			 current = currentChildren.get(randIndex);
+			 currentChildren = current.getChildren();
+		 }
+		 System.out.println(current.getData());
 		
-		//Adanced mode searches for the biggest tree and analyzes all children
-		if(advancedMode) {
-			
-			Node<String> bestChild = null;
-			int maxSubtree = -1;
-			for(Node<String> child: children) {
-				int size = tree.subtreeSize(child);
-				if(size> maxSubtree) {
-					maxSubtree = size;
-					bestChild = child;
-				}
-			}
-			return bestChild;
-		}
-		else {
-			return children.getFirst();
-		}
 	}
+	
 }
