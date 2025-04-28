@@ -9,8 +9,7 @@ public class Main {
 		genTree<String> NewTree = new genTree<String>();
 		file File = new file();
 		
-		String path="C:\\Users\\user\\Desktop\\entities_hierarchy.txt";
-//		String pathOut="C:\\Users\\user\\Desktop\\toto.txt";
+		String path="entities_hierarchy.txt";
 		
 		file.readFile(path, NewTree);
 		//writeFile(pathOut);

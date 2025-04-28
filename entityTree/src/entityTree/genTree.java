@@ -129,15 +129,6 @@ public class genTree<T> {
     		i++;
     	}
     	return lastCommonAncestor;
-    	
-//    	if (node1 != null && node2 != null)
-//    	{
-//    		System.out.println("lowest Common Ancestor of "+data+": "+node.getParent().getData());
-//    	}
-//    	else 
-//    	{
-//    		System.out.println("data is not in the tree");
-//    	}
     }
     
     public LinkedList<T> getAncestors(Node<T> node, LinkedList<T> ancestorList)
