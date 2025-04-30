@@ -248,4 +248,43 @@ public class genTree<T> {
         }
         return size;
     }
+    
+    public List<Node<T>> getExternalNodes() {
+        List<Node<T>> externalNodes = new LinkedList<>();
+        collectExternalNodes(root_, externalNodes);
+        return externalNodes;
+    }
+    
+    private void collectExternalNodes(Node<T> node, List<Node<T>> externalNodes) {
+        if (node == null) return;
+        
+        if (node.isExternal()) 
+        {
+            externalNodes.add(node);
+        }
+        
+        for (Node<T> child : node.getChildren()) {
+            collectExternalNodes(child, externalNodes);
+        }
+    }
+    
+    public List<Node<T>> getInternalNodes() {
+        List<Node<T>> InternalNodes = new LinkedList<>();
+        collectInternalNodes(root_, InternalNodes);
+        return InternalNodes;
+    }
+    
+    private void collectInternalNodes(Node<T> node, List<Node<T>> InternalNodes) {
+        if (node == null) return;
+        
+        if (node.isInternal()) 
+        {
+            InternalNodes.add(node);
+        }
+        
+        for (Node<T> child : node.getChildren()) {
+            collectInternalNodes(child, InternalNodes);
+        }
+    }
+    
 }

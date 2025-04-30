@@ -122,17 +122,32 @@ public class GuessGame {
 	
 	public void PlaySecondScenario()
 	{
-		Node<String> current = tree_.search(tree_.getRoot(), "vertebrates");
-		 LinkedList<Node<String>> currentChildren = current.getChildren();
-		 int randIndex;
-		 while (current.isInternal())
-		 {
-			 randIndex = random.nextInt(currentChildren.size() - 0);
-			 current = currentChildren.get(randIndex);
-			 currentChildren = current.getChildren();
-		 }
-		 System.out.println(current.getData());
+		int nbQuestions = 5;
+		int correctAnswer = 0;
+		String result = " you lost!";
+		// list of leaf nodes
+		List<Node<String>> lstLeafs = tree_.getExternalNodes();
+		// list of parent nodes
+		List<Node<String>> lstParents = tree_.getInternalNodes();
 		
+		for (int i = 0; nbQuestions > 0; i++)
+		{
+			Node<String> randomLeaf = lstLeafs.get(random.nextInt(lstLeafs.size()));
+			Node<String> randomParent = lstParents.get(random.nextInt(lstParents.size()));
+			
+			System.out.println("is "+randomLeaf.getData()+"a subtype of "+randomParent.getData());
+			List<Node<String>> lstChildren= randomParent.getChildren();
+			int answer = scanner_.nextInt();
+			if (lstChildren.contains(randomLeaf) && answer==1 || !lstChildren.contains(randomLeaf) && answer!=1)
+			{
+				correctAnswer++;
+			}
+			nbQuestions--;
+		}
+		if(correctAnswer==5) {result = " you won!";}
+		
+		System.out.println("you got "+correctAnswer+"/5 correct, "+result);
 	}
+	
 	
 }
