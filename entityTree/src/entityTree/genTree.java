@@ -239,23 +239,27 @@ public class genTree<T> {
         return true;
     }
     
-    public int subtreeSize(Node<T> node) {
+    public int subtreeSize(Node<T> node) 
+    {
         if (node == null) return 0;
 
         int size = 1; // Count the current node itself
-        for (Node<T> child : node.getChildren()) {
+        for (Node<T> child : node.getChildren()) 
+        {
             size += subtreeSize(child);
         }
         return size;
     }
     
-    public List<Node<T>> getExternalNodes() {
+    public List<Node<T>> getExternalNodes() 
+    {
         List<Node<T>> externalNodes = new LinkedList<>();
         collectExternalNodes(root_, externalNodes);
         return externalNodes;
     }
     
-    private void collectExternalNodes(Node<T> node, List<Node<T>> externalNodes) {
+    private void collectExternalNodes(Node<T> node, List<Node<T>> externalNodes) 
+    {
         if (node == null) return;
         
         if (node.isExternal()) 
@@ -263,18 +267,21 @@ public class genTree<T> {
             externalNodes.add(node);
         }
         
-        for (Node<T> child : node.getChildren()) {
+        for (Node<T> child : node.getChildren()) 
+        {
             collectExternalNodes(child, externalNodes);
         }
     }
     
-    public List<Node<T>> getInternalNodes() {
+    public List<Node<T>> getInternalNodes() 
+    {
         List<Node<T>> InternalNodes = new LinkedList<>();
         collectInternalNodes(root_, InternalNodes);
         return InternalNodes;
     }
     
-    private void collectInternalNodes(Node<T> node, List<Node<T>> InternalNodes) {
+    private void collectInternalNodes(Node<T> node, List<Node<T>> InternalNodes) 
+    {
         if (node == null) return;
         
         if (node.isInternal()) 
@@ -282,7 +289,8 @@ public class genTree<T> {
             InternalNodes.add(node);
         }
         
-        for (Node<T> child : node.getChildren()) {
+        for (Node<T> child : node.getChildren()) 
+        {
             collectInternalNodes(child, InternalNodes);
         }
     }
