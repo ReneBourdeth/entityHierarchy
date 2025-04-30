@@ -17,9 +17,9 @@ public class GuessGame {
 		this.tree_ = tree;
 	}
 	
-	public void play() 
+	public void play() // easy game first Scenario
 	{
-		 Node<String> current = tree_.getRoot();
+		 Node<String> current = tree_.getRoot(); // starts at the top
 	     System.out.println("Think of an entity: ");
 	     int index = 0;
 	     
@@ -29,94 +29,90 @@ public class GuessGame {
 	    	 System.out.println("Is your entity a "+currentChildren.get(index).getData() );
 	    	 int answer = scanner_.nextInt();
 	    	 
-	    	 if (answer == 1)
+	    	 if (answer == 1)// if yes
 	    	 {	
-	    		 if (currentChildren.get(index).isExternal())
+	    		 if (currentChildren.get(index).isExternal())// if its a leaf its the right entity
 	    		 {
 	    			 System.out.println("Your entity is " +currentChildren.get(index).getData());
 	    			 maxQuestions_= -1;
 	    		 }
-	    		 else
+	    		 else // else is goes to the children of the node
 	    		 {
 	    			 current = currentChildren.get(index);
 	    		 }
 	    		 index = 0;
 	    	 }
-	    	 else
+	    	 else // if no
 	    	 {
-	    		 System.out.println(currentChildren.size());
-	    		 System.out.println(index);
-	    		 if (currentChildren.size() == index + 2)
+	    		 if (currentChildren.size() == index + 2)  // if node only has one sibling left
 	    		 {
-	    			 current = currentChildren.get(index + 1);
+	    			 current = currentChildren.get(index + 1); // automatically goes to that node
 	    			 index = 0;
 	    		 }
-	    		 else
+	    		 else // goes to the next sibling
 	    		 {
 	    			 index++;
 	    		 }
 	    	 }
 	    	 maxQuestions_--;
 	     }
-	     if (maxQuestions_==0)
+	     if (maxQuestions_==0) // if runs out of questions
 	     {
-	    	 System.out.println("loserrr");
+	    	 System.out.println("coulnd't guess");
 	     }
 	}
 	
-	public void playAdvanced()
+	public void PlayAdvanced()
 	{
-		Node<String> current = tree_.search(tree_.getRoot(), "mammal");
+		Node<String> current = tree_.search(tree_.getRoot(), "mammal"); // starts halfWay
 		System.out.println("Think of an entity: ");
 		int index = 0;
 		Boolean parentChecked = false;
-	     
+		maxQuestions_ = 7;
 		while (maxQuestions_ > 0)
 		{
 	    	 LinkedList<Node<String>> currentChildren = current.getChildren();
 	    	 System.out.println("Is your entity a "+currentChildren.get(index).getData() );
 	    	 int answer = scanner_.nextInt();
 	    	 
-	    	 if (answer == 1)
+	    	 if (answer == 1) // if yes
 	    	 {	
-	    		 if (currentChildren.get(index).isExternal())
+	    		 if (currentChildren.get(index).isExternal()) // if leaf = correct guess
 	    		 {
 	    			 System.out.println("Your entity is " +currentChildren.get(index).getData());
 	    			 maxQuestions_= -1;
 	    		 }
-	    		 else
+	    		 else // goes to the first children of node
 	    		 {
 	    			 current = currentChildren.get(index);
 	    		 }
 	    		 index = 0;
 	    		 parentChecked = true;
 	    	 }
-	    	 else
+	    	 else // if no
 	    	 {
-	    		 if (parentChecked)
+	    		 if (parentChecked) // if nodes parent was already checked current becomes the next sibling
 	    		 {
-	    			 System.out.println(currentChildren.size());
-		    		 System.out.println(index);
-		    		 if (currentChildren.size() == index + 2)
+		    		 if (currentChildren.size() == index + 2) // if it only has one sibling left
 		    		 {
-		    			 current = currentChildren.get(index + 1);
+		    			 current = currentChildren.get(index + 1); // current becomes the last sibling
 		    			 index = 0;
 		    		 }
-		    		 else
+		    		 else // goes to the next sibling
 		    		 {
 		    			 index++;
 		    		 }
 	    		 }
-	    		 else
+	    		 else // goes to the parent node
 	    		 {
 		    		 current = current.getParent();
 	    		 }
 	    	 }
 	    	 maxQuestions_--;
 	     }
-	     if (maxQuestions_==0)
+	     if (maxQuestions_==0) // if runs out of questions
 	     {
-	    	 System.out.println("loserrr");
+	    	 System.out.println("coulnd't guess");
 	     }
 	}
 	
@@ -126,19 +122,22 @@ public class GuessGame {
 		int correctAnswer = 0;
 		String result = " you lost!";
 		// list of leaf nodes
-		List<Node<String>> lstLeafs = tree_.getExternalNodes();
+		List<Node<String>> lstLeafs = tree_.getExternalNodes(); // gets list of leafs
 		// list of parent nodes
-		List<Node<String>> lstParents = tree_.getInternalNodes();
+		List<Node<String>> lstParents = tree_.getInternalNodes(); // gets list of parents
+		
+		System.out.println("Second Scenario: Answer questions correctly");
 		
 		for (int i = 0; nbQuestions > 0; i++)
 		{
-			Node<String> randomLeaf = lstLeafs.get(random.nextInt(lstLeafs.size()));
-			Node<String> randomParent = lstParents.get(random.nextInt(lstParents.size()));
+			Node<String> randomLeaf = lstLeafs.get(random.nextInt(lstLeafs.size())); // picks random leaf
+			Node<String> randomParent = lstParents.get(random.nextInt(lstParents.size())); // picks random parent
 			
-			System.out.println("is "+randomLeaf.getData()+"a subtype of "+randomParent.getData());
-			List<Node<String>> lstChildren= randomParent.getChildren();
+			System.out.println("is "+randomLeaf.getData()+" a subtype of "+randomParent.getData());
+			List<Node<String>> lstChildren= randomParent.getChildren(); // gets the list of child of parent
 			int answer = scanner_.nextInt();
-			if (lstChildren.contains(randomLeaf) && answer==1 || !lstChildren.contains(randomLeaf) && answer!=1)
+			// checks if parent contains leaf
+			if (lstChildren.contains(randomLeaf) && answer==1 || !lstChildren.contains(randomLeaf) && answer!=1) // if correct
 			{
 				correctAnswer++;
 			}

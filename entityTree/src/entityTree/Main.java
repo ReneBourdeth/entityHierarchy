@@ -7,11 +7,11 @@ public class Main {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		genTree<String> NewTree = new genTree<String>();
-		file File = new file();
+		FileClass File = new FileClass();
 		
 		String path="entities_hierarchy.txt";
 		
-		file.readFile(path, NewTree);
+		FileClass.readFile(path, NewTree);
 		//writeFile(pathOut);
 		NewTree.preOrderTrPrint(NewTree.getRoot(), "-");
 		
@@ -21,8 +21,8 @@ public class Main {
 		
 		//Game part
 		GuessGame game = new GuessGame(NewTree);
-
-		
+		game.play();
+		game.PlayAdvanced();
 		game.PlaySecondScenario();
 		
 	}

@@ -67,13 +67,13 @@ public class genTree<T> {
     	Node<T> node = search(root_,data);
     	if (node != null)
     	{
-	       	 List<Node<T>> lstChildren= node.getChildren();
+	       	 List<Node<T>> lstChildren= node.getChildren(); // gets list of children
 	         int szList=lstChildren.size();
 	         
 	         System.out.println("List of Subtypes of: " +node.getData() +" NB = " +szList);
 	    	for (int i = 0; i < szList; i++)
 	    	{
-	    		System.out.print(lstChildren.get(i).getData()+", ");
+	    		System.out.print(lstChildren.get(i).getData()+", "); // prints node
 	    	}
 	    	System.out.println("");
     	}
@@ -84,7 +84,7 @@ public class genTree<T> {
     
     }
     
-    public void mostDiverseSubSpecie(T data)
+    public void mostDiverseSubSpecie(T data) // is the longest list of children
     {
     	Node<T> node = search(root_,data);
     	if (node != null)
@@ -96,10 +96,10 @@ public class genTree<T> {
 	         for (int i = 0; i < szList; i++)
 	         {
 	        	 List<Node<T>> subTypeChildrensLst = subTypelst.get(i).getChildren();
-	        	 if (diversity <= subTypeChildrensLst.size())
+	        	 if (diversity < subTypeChildrensLst.size()) // if children list is bigger 
 	        	 {
-	        		 diversity = subTypeChildrensLst.size();
-	        		 mostDiverse = subTypelst.get(i);
+	        		 diversity = subTypeChildrensLst.size(); // diversity becomes lists size
+	        		 mostDiverse = subTypelst.get(i); // updates most diverse
 	        	 }
 	         }
 	         System.out.println("most diverse subSpecie of " +data+": " +mostDiverse.getData());
@@ -123,7 +123,8 @@ public class genTree<T> {
     	
     	int i = 0;
     	T lastCommonAncestor = this.root_.getData();
-    	while (i < list1.size() && i < list2.size() && list1.get(i) == list2.get(i))
+    	// loops through until parent nodes equal or checks all
+    	while (i < list1.size() && i < list2.size() && list1.get(i) == list2.get(i)) 
     	{
     		lastCommonAncestor = list1.get(i);
     		i++;
@@ -251,14 +252,15 @@ public class genTree<T> {
         return size;
     }
     
+    // returns list of external nodes
     public List<Node<T>> getExternalNodes() 
     {
         List<Node<T>> externalNodes = new LinkedList<>();
-        collectExternalNodes(root_, externalNodes);
+        collectExternalNodes(root_, externalNodes); // collects nodes
         return externalNodes;
     }
     
-    private void collectExternalNodes(Node<T> node, List<Node<T>> externalNodes) 
+    private void collectExternalNodes(Node<T> node, List<Node<T>> externalNodes) // collects all external nodes recursively
     {
         if (node == null) return;
         
@@ -273,13 +275,15 @@ public class genTree<T> {
         }
     }
     
+ // returns list of internal nodes
     public List<Node<T>> getInternalNodes() 
     {
         List<Node<T>> InternalNodes = new LinkedList<>();
-        collectInternalNodes(root_, InternalNodes);
+        collectInternalNodes(root_, InternalNodes); 
         return InternalNodes;
     }
     
+    // collects internal nodes recursively
     private void collectInternalNodes(Node<T> node, List<Node<T>> InternalNodes) 
     {
         if (node == null) return;

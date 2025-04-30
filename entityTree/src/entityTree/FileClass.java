@@ -9,7 +9,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Scanner;
 
-public class file {
+public class FileClass {
 	
 	public static void readFile(String path, genTree tree) {
 		  BufferedReader reader;
