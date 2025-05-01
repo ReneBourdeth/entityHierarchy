@@ -73,7 +73,7 @@ public class Node<T> {
 
     // Getter for the child count
     public int getCtchildren() {
-        return ctChildren_;
+        return  ctChildren_;
     }
     
     boolean isRoot(Node<T> p) {

@@ -134,12 +134,13 @@ public class GuessGame {
 			Node<String> randomParent = lstParents.get(random.nextInt(lstParents.size())); // picks random parent
 			
 			System.out.println("is "+randomLeaf.getData()+" a subtype of "+randomParent.getData());
-			List<Node<String>> lstChildren= randomParent.getChildren(); // gets the list of child of parent
 			int answer = scanner_.nextInt();
-			// checks if parent contains leaf
-			if (lstChildren.contains(randomLeaf) && answer==1 || !lstChildren.contains(randomLeaf) && answer!=1) // if correct
+			
+			// checks if leaf is descendant of parent
+			if (tree_.IsDesCendantOf(randomParent,randomLeaf) && answer==1 || !tree_.IsDesCendantOf(randomParent,randomLeaf) && answer!=1) 
 			{
 				correctAnswer++;
+				System.out.println("correct! ");
 			}
 			nbQuestions--;
 		}

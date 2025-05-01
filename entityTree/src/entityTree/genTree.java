@@ -146,6 +146,13 @@ public class genTree<T> {
 		return getAncestors(node.getParent(), ancestorList);
     }
     
+    public boolean IsDesCendantOf(Node<T> parentNode, Node<T> childNode) // check if leaf is descendant of a parent node
+    {
+    	LinkedList<T> list1 = getAncestors(childNode, null); // get all ancestors list
+    	
+    	return list1.contains(parentNode.getData()); // if parent is listed on ancestors list return true
+    }
+    
     // Helper method for post-order traversal to delete all the positions in the tree
     public void postOrderDelete(Node<T> node) {
         if (node == null) return; // the tree is empty

@@ -21,8 +21,8 @@ public class Main {
 		
 		//Game part
 		GuessGame game = new GuessGame(NewTree);
-		game.play();
-		game.PlayAdvanced();
+		//game.play();
+		//game.PlayAdvanced();
 		game.PlaySecondScenario();
 		
 	}
